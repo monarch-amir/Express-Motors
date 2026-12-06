@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Express Motors — Futuristic Automotive &amp; Commercial Fleet Showroom</title>
+    <meta
+      name="description"
+      content="Explore Jetour SUVs, BYD electric sedans, utility cargo vans, and Sinotruk Howo commercial trucks at Express Motors."
+    />
+    <meta property="og:title" content="Express Motors — Futuristic Automotive &amp; Commercial Fleet Showroom" />
+    <meta
+      property="og:description"
+      content="Explore Jetour SUVs, BYD electric sedans, utility cargo vans, and Sinotruk Howo commercial trucks at Express Motors."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">Express Motors</a>
+
+        <nav aria-label="Primary navigation" class="desktop-nav">
+          <a href="#showroom" class="nav-link">Showroom</a>
+          <a href="#technology" class="nav-link">Cabin Tech</a>
+          <a href="#dealership" class="nav-link">Fleet Yard</a>
+          <a href="#booking" class="nav-link">Schedule</a>
+          <button
+            type="button"
+            id="header-compare-btn"
+            class="nav-compare-btn hidden"
+          >
+            Compare (0)
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="header-book-btn" class="btn-primary btn-sm hide-xs">
+            Book Test Drive
+          </button>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="icon-btn mobile-only"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer hidden">
+        <nav class="mobile-nav">
+          <a href="#showroom" class="mobile-nav-link">Showroom</a>
+          <a href="#technology" class="mobile-nav-link">Cabin Tech</a>
+          <a href="#dealership" class="mobile-nav-link">Fleet Yard</a>
+          <a href="#booking" class="mobile-nav-link">Schedule</a>
+          <button type="button" id="mobile-compare-btn" class="mobile-nav-btn hidden">
+            Compare Selected (0)
+          </button>
+          <button type="button" id="mobile-book-btn" class="btn-primary btn-full">
+            Book Test Drive
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="top" class="hero-section">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+
+        <div class="container hero-container">
+          <div class="hero-split">
+            <!-- Left Column -->
+            <div class="hero-left">
+              <div class="hero-copy">
+                <div class="eyebrow">
+                  <span>Express Motors Flagship Yard</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Authorized Multi-Brand Showroom</span>
+                </div>
+
+                <h1 class="hero-title">
+                  Next-generation mobility, ready on the forecourt.
+                </h1>
+
+                <p class="hero-description">
+                  Browse smart-cockpit Jetour SUVs, zero-emission BYD electric sedans,
+                  urban Karry cargo vans, and 400-horsepower Sinotruk Howo rigs—all
+                  inspected and staged for immediate handover.
+                </p>
+
+                <div class="hero-cta-row">
+                  <a href="#showroom" class="btn-primary">
+                    <span>Browse Inventory</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </a>
+
+                  <button type="button" id="hero-inspect-btn" class="btn-ghost">
+                    <span id="hero-inspect-label">Inspect Vehicle</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10"></path>
+                      <path d="M7 17 17 7"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Spotlight Selector -->
+              <div class="spotlight-wrapper">
+                <div class="spotlight-header">
+                  <span>Showroom Spotlight Selector</span>
+                  <span id="spotlight-counter" class="mono tabular-nums">01 / 04</span>
+                </div>
+                <div id="spotlight-buttons" class="spotlight-grid"></div>
+              </div>
+            </div>
+
+            <!-- Right Column: Dominant Stage -->
+            <div class="hero-right">
+              <div class="hero-stage">
+                <img
+                  id="hero-stage-img"
+                  src=""
+                  alt=""
+                  referrerpolicy="no-referrer"
+                  class="hero-stage-img"
+                />
+                <div class="hero-scrim" aria-hidden="true"></div>
+
+                <div class="hero-badge">
+                  <span id="hero-views-count" class="mono tabular-nums">5 Showroom Views</span>
+                </div>
+
+                <div class="hero-stage-content">
+                  <div class="hero-stage-flex">
+                    <div class="hero-stage-info">
+                      <div id="hero-stage-meta" class="hero-stage-meta"></div>
+                      <h2 id="hero-stage-title" class="hero-stage-title"></h2>
+                      <p id="hero-stage-summary" class="hero-stage-summary"></p>
+                    </div>
+
+                    <div class="hero-stage-price-box">
+                      <div>
+                        <div class="price-label">Starting At</div>
+                        <div id="hero-stage-price" class="price-value mono tabular-nums"></div>
+                      </div>
+                      <button type="button" id="hero-spec-btn" class="btn-white">
+                        Open Spec Sheet
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Column Divisions Strip -->
+          <div id="divisions-strip" class="divisions-grid"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Showroom Catalog -->
+      <section id="showroom" class="catalog-section">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="section-kicker">01. Interactive Vehicle Showroom</div>
+              <h2 class="section-title">Browse Express Motors Inventory</h2>
+            </div>
+            <div class="catalog-counts">
+              <span id="matched-count" class="mono tabular-nums count-strong">0</span>
+              <span id="matched-label">models matched</span>
+              <span id="shortlist-status" class="hidden">
+                <span aria-hidden="true">&middot;</span>
+                <span id="shortlist-count-text" class="mono tabular-nums count-strong">0 shortlisted</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Filter & Search Toolbar -->
+          <div class="toolbar">
+            <div id="category-tabs" role="tablist" aria-label="Vehicle categories" class="category-tabs"></div>
+
+            <div class="toolbar-controls">
+              <div class="search-box">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  type="search"
+                  id="catalog-search"
+                  placeholder="Search model, fuel, payload..."
+                  aria-label="Search inventory"
+                  class="search-input"
+                />
+                <button
+                  type="button"
+                  id="clear-search-btn"
+                  aria-label="Clear search"
+                  class="search-clear hidden"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="select-group">
+                <label for="brand-filter" class="sr-only">Filter by brand</label>
+                <select id="brand-filter" class="select-input"></select>
+
+                <div class="sort-select-wrap">
+                  <svg class="sort-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="21" x2="14" y1="4" y2="4"></line>
+                    <line x1="10" x2="3" y1="4" y2="4"></line>
+                    <line x1="21" x2="12" y1="12" y2="12"></line>
+                    <line x1="8" x2="3" y1="12" y2="12"></line>
+                    <line x1="21" x2="16" y1="20" y2="20"></line>
+                    <line x1="12" x2="3" y1="20" y2="20"></line>
+                    <line x1="14" x2="14" y1="2" y2="6"></line>
+                    <line x1="8" x2="8" y1="10" y2="14"></line>
+                    <line x1="16" x2="16" y1="18" y2="22"></line>
+                  </svg>
+                  <label for="sort-vehicles" class="sr-only">Sort vehicles</label>
+                  <select id="sort-vehicles" class="select-input select-with-icon">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="power-desc">Horsepower: High to Low</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compare Tray -->
+          <div id="compare-tray" class="compare-tray hidden">
+            <div class="compare-tray-info">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="5" cy="6" r="3"></circle>
+                <path d="M12 6h5a2 2 0 0 1 2 2v7"></path>
+                <path d="m15 9-3-3 3-3"></path>
+                <circle cx="19" cy="18" r="3"></circle>
+                <path d="M12 18H7a2 2 0 0 1-2-2V9"></path>
+                <path d="m9 15 3 3-3 3"></path>
+              </svg>
+              <span id="compare-tray-count" class="font-medium">Comparison Queue (0/3):</span>
+              <span id="compare-tray-names" class="muted"></span>
+            </div>
+            <div class="compare-tray-actions">
+              <button type="button" id="clear-compare-btn" class="text-btn">Clear</button>
+              <button type="button" id="open-compare-btn" class="btn-primary btn-xs" disabled>
+                Select 1 More to Compare
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="catalog-empty" class="catalog-empty hidden">
+            <p class="empty-title">No vehicles match your current filters</p>
+            <p class="empty-desc">Try resetting your search query or switching to All Vehicles.</p>
+            <button type="button" id="reset-filters-btn" class="btn-ghost btn-sm">
+              Reset All Filters
+            </button>
+          </div>
+
+          <!-- Vehicle Grid -->
+          <div id="vehicle-grid" class="vehicle-grid"></div>
+        </div>
+      </section>
+
+      <!-- Cabin & Engineering Technology Section -->
+      <section id="technology" class="technology-section">
+        <div class="container">
+          <div class="tech-heading-wrap">
+            <div class="section-kicker">02. Cabin &amp; Engineering Architecture</div>
+            <h2 class="section-title">
+              Built for passenger intelligence and heavy-duty endurance.
+            </h2>
+          </div>
+
+          <!-- Block 1: Smart Cockpit & Air Quality -->
+          <div class="tech-grid">
+            <div class="tech-media-card tech-media-dual">
+              <div class="tech-photo-slot">
+                <img
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-05_at_15.19.15__1__99abff48.jpeg"
+                  alt="Jetour Smart Cockpit and Air Quality System"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="tech-photo-slot tech-photo-bordered">
+                <img
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-05_at_15.19.15_6e1f20a2.jpeg"
+                  alt="Digital air environment display showing 27°C and PM2.5 005 µg/m³"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            <div class="tech-panel">
+              <div>
+                <div class="panel-kicker">Jetour Smart Cabin &middot; CN95 Filtration</div>
+                <h3 class="panel-title">Interactive Air Quality Simulator</h3>
+                <p class="panel-desc">
+                  Test how Jetour’s integrated PM2.5 sensor and CN95 purification
+                  system stabilizes cabin air across demanding outside environments.
+                </p>
+
+                <div id="air-scenario-tabs" class="air-tabs"></div>
+
+                <div class="air-readout">
+                  <div>
+                    <div class="readout-label">Outside PM2.5</div>
+                    <div id="air-outside-val" class="readout-val mono tabular-nums muted">
+                      148<span class="readout-unit">µg/m³</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="readout-label">Cabin PM2.5</div>
+                    <div id="air-cabin-val" class="readout-val mono tabular-nums">
+                      005<span class="readout-unit">µg/m³</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="readout-label">Ambient Temp</div>
+                    <div id="air-temp-val" class="readout-val mono tabular-nums">27°C</div>
+                  </div>
+                </div>
+
+                <p id="air-summary" class="air-summary"></p>
+              </div>
+
+              <div class="panel-footer">
+                <a href="#showroom" data-filter-category="suv" class="link-arrow">
+                  <span>Explore Jetour SUV Lineup</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2: Heavy Chassis Engineering -->
+          <div class="tech-grid tech-grid-bottom">
+            <div class="tech-panel tech-panel-order-1">
+              <div>
+                <div class="panel-kicker">Sinotruk Howo &middot; 6x4 Commercial Platform</div>
+                <h3 class="panel-title">Heavy Chassis &amp; Upfit Architecture</h3>
+                <p class="panel-desc">
+                  Inspect the reinforced dual-axle drivetrain and ladder frame stocked
+                  in our commercial yard for logistics, mining, and municipal fleets.
+                </p>
+
+                <div id="chassis-accordion" class="chassis-list"></div>
+              </div>
+
+              <div class="panel-footer">
+                <a href="#showroom" data-filter-category="heavy" class="link-arrow">
+                  <span>Browse Heavy Commercial Rigs</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="tech-media-card tech-chassis-card tech-media-order-2">
+              <img
+                src="/assets/aistudio/WhatsApp_Image_2026-12-05_at_15.19.17_09820a09.jpeg"
+                alt="Sinotruk Howo 6x4 heavy-duty dual rear axle chassis and suspension"
+                referrerpolicy="no-referrer"
+                class="chassis-img"
+              />
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="chassis-caption">
+                <span id="chassis-caption-title" class="font-medium">6x4 Dual Hub-Reduction Axles</span>
+                <span class="mono tabular-nums muted">31,000 kg GVW &middot; 400 HP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dealership Yard & Direct Booking Section -->
+      <section id="dealership" class="dealership-section">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="section-kicker">03. Express Motors Showroom Yard</div>
+              <h2 class="section-title">On-site stock, ready for inspection.</h2>
+            </div>
+            <p class="section-subcopy">
+              Every vehicle in our digital showroom is physically staged at the
+              Express Motors yard for direct test drives and fleet handover.
+            </p>
+          </div>
+
+          <div id="showroom-gallery-grid" class="yard-gallery-grid"></div>
+
+          <!-- Inline Booking Block -->
+          <div id="booking" class="booking-card">
+            <div class="booking-info">
+              <div>
+                <div class="panel-kicker">04. Direct Reservation</div>
+                <h3 class="booking-title">Book a Test Drive or Commercial Fleet Quote</h3>
+                <p class="booking-desc">
+                  Reserve a dedicated bay viewing with an Express Motors specialist.
+                  Corporate fleet buyers can request multi-unit proforma pricing for
+                  Jetour, BYD, Karry, and Sinotruk Howo vehicles.
+                </p>
+              </div>
+
+              <div class="booking-meta-list">
+                <div class="booking-meta-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>Express Motors Main Pavilion &middot; Jetour &amp; Howo Commercial Yard</span>
+                </div>
+                <div class="booking-meta-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>Monday – Saturday &middot; 08:30 AM – 06:30 PM</span>
+                </div>
+                <div class="booking-meta-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span class="mono tabular-nums">+251 11 000 4820 &middot; Direct Fleet Desk</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-form-wrap">
+              <div id="inline-booking-confirmation" class="booking-confirmation hidden">
+                <div class="confirm-header">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <h4>Reservation Confirmed</h4>
+                </div>
+                <p id="inline-confirm-text" class="confirm-text"></p>
+                <div class="confirm-actions">
+                  <button type="button" id="inline-reset-booking-btn" class="btn-ghost btn-sm">
+                    Schedule Another Vehicle
+                  </button>
+                </div>
+              </div>
+
+              <form id="inline-booking-form" class="booking-form" novalidate>
+                <div class="inquiry-toggle">
+                  <button type="button" data-inquiry="test-drive" class="inquiry-btn active">
+                    Private Test Drive
+                  </button>
+                  <button type="button" data-inquiry="fleet-quote" class="inquiry-btn">
+                    Commercial Fleet Quote
+                  </button>
+                </div>
+
+                <div class="form-grid-2">
+                  <div>
+                    <label for="booking-vehicle" class="form-label">Vehicle Model</label>
+                    <select id="booking-vehicle" class="form-input"></select>
+                  </div>
+                  <div>
+                    <label for="booking-date" class="form-label">Preferred Date</label>
+                    <input
+                      id="booking-date"
+                      type="date"
+                      value="2026-12-10"
+                      class="form-input mono"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div>
+                    <label for="booking-name" class="form-label">Full Name or Company</label>
+                    <input
+                      id="booking-name"
+                      type="text"
+                      required
+                      placeholder="e.g. Samuel Tadesse"
+                      class="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label for="booking-contact" class="form-label">Phone or Email</label>
+                    <input
+                      id="booking-contact"
+                      type="text"
+                      required
+                      placeholder="+251 91... or name@company.com"
+                      class="form-input"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="booking-notes" class="form-label">
+                    Trim Preference or Fleet Quantity (Optional)
+                  </label>
+                  <input
+                    id="booking-notes"
+                    type="text"
+                    placeholder="e.g. Obsidian Black X70 Plus or 4x Howo 6x4 Chassis"
+                    class="form-input"
+                  />
+                </div>
+
+                <p id="inline-booking-error" role="alert" class="form-error hidden"></p>
+
+                <button type="submit" id="inline-booking-submit" class="btn-primary btn-full">
+                  Confirm Test Drive Appointment
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand-wordmark">Express Motors</div>
+          <p class="footer-tagline">
+            Authorized showroom for Jetour SUVs, BYD Electric, Karry Utility, and Sinotruk Howo Fleets.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#showroom">Showroom</a>
+          <a href="#technology">Cabin Tech</a>
+          <a href="#dealership">Fleet Yard</a>
+          <a href="#booking">Book Visit</a>
+          <span class="footer-sep">&middot;</span>
+          <span id="footer-year" class="footer-copy"></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Vehicle Detail Modal -->
+    <div
+      id="detail-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Vehicle details and configurator"
+      class="modal-backdrop hidden"
+    >
+      <div class="modal-dialog modal-xl" id="detail-modal-panel">
+        <div class="modal-header">
+          <div class="min-w-0">
+            <div id="detail-meta" class="modal-meta"></div>
+            <h2 id="detail-title" class="modal-title"></h2>
+          </div>
+          <button
+            type="button"
+            id="detail-close-btn"
+            aria-label="Close vehicle inspector"
+            class="icon-btn"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="detail-body">
+          <!-- Left Column -->
+          <div class="detail-left">
+            <div class="detail-stage">
+              <img id="detail-main-img" src="" alt="" referrerpolicy="no-referrer" />
+              <div class="detail-stage-scrim" aria-hidden="true"></div>
+              <div class="detail-stage-caption">
+                <div>
+                  <div id="detail-slide-label" class="slide-label"></div>
+                  <div id="detail-slide-caption" class="slide-caption"></div>
+                </div>
+                <span id="detail-slide-counter" class="mono tabular-nums slide-counter"></span>
+              </div>
+            </div>
+
+            <div id="detail-thumbnails" class="detail-thumbs"></div>
+
+            <div class="detail-specs-block">
+              <h3 class="detail-subhead">Technical Specifications</h3>
+              <dl id="detail-specs-grid" class="detail-specs-grid"></dl>
+            </div>
+
+            <div class="detail-highlights-block">
+              <h3 class="detail-subhead">Showroom Highlights</h3>
+              <ul id="detail-highlights-list" class="detail-highlights-list"></ul>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="detail-right">
+            <div class="detail-config-top">
+              <div class="detail-price-header">
+                <div>
+                  <div class="small-muted">Selected Configuration</div>
+                  <div id="detail-config-name" class="config-name"></div>
+                </div>
+                <div class="text-right">
+                  <div class="small-muted">Showroom Price</div>
+                  <div id="detail-config-price" class="config-price mono tabular-nums"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="trim-label">Select Trim &amp; Finish</div>
+                <div id="detail-trims-list" class="trims-list"></div>
+              </div>
+
+              <div class="finance-box">
+                <div class="finance-top">
+                  <span class="finance-title">Monthly Finance Estimator</span>
+                  <span class="mono finance-apr tabular-nums">5.9% APR est.</span>
+                </div>
+
+                <div class="finance-monthly-row">
+                  <span class="small-muted">Estimated Payment</span>
+                  <span id="finance-monthly" class="finance-monthly mono tabular-nums"></span>
+                </div>
+
+                <div class="finance-slider-block">
+                  <div class="finance-slider-labels">
+                    <label for="down-payment-slider" id="down-payment-label">
+                      Down Payment (20%)
+                    </label>
+                    <span id="down-payment-amount" class="mono tabular-nums"></span>
+                  </div>
+                  <input
+                    id="down-payment-slider"
+                    type="range"
+                    min="10"
+                    max="50"
+                    step="5"
+                    value="20"
+                    class="em-slider"
+                  />
+                </div>
+
+                <div class="finance-terms-block">
+                  <div class="finance-terms-label">Term Length (Months)</div>
+                  <div id="finance-terms" class="finance-terms-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-actions">
+              <button type="button" id="detail-book-btn" class="btn-primary btn-full">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                  <line x1="16" x2="16" y1="2" y2="6"></line>
+                  <line x1="8" x2="8" y1="2" y2="6"></line>
+                  <line x1="3" x2="21" y1="10" y2="10"></line>
+                </svg>
+                <span>Book Test Drive or Fleet Quote</span>
+              </button>
+
+              <div class="detail-secondary-btns">
+                <button type="button" id="detail-compare-btn" class="btn-outline"></button>
+                <button type="button" id="detail-shortlist-btn" class="btn-outline"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compare Modal -->
+    <div
+      id="compare-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Vehicle side-by-side comparison"
+      class="modal-backdrop hidden"
+    >
+      <div class="modal-dialog modal-lg" id="compare-modal-panel">
+        <div class="modal-header">
+          <div>
+            <div class="modal-meta">Express Motors Matrix</div>
+            <h2 class="modal-title">Side-by-Side Vehicle Comparison</h2>
+          </div>
+          <button
+            type="button"
+            id="compare-close-btn"
+            aria-label="Close comparison"
+            class="icon-btn"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="compare-modal-body" class="compare-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Booking Slide-over Drawer -->
+    <div
+      id="booking-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Express Motors test drive and shortlist drawer"
+      class="drawer-backdrop hidden"
+    >
+      <div class="drawer-panel" id="booking-drawer-panel">
+        <div class="modal-header">
+          <div>
+            <div class="modal-meta">Express Motors Desk</div>
+            <h2 class="drawer-title">Test Drive &amp; Shortlist</h2>
+          </div>
+          <button
+            type="button"
+            id="drawer-close-btn"
+            aria-label="Close booking drawer"
+            class="icon-btn"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <div id="drawer-shortlist-section" class="hidden">
+            <div id="drawer-shortlist-heading" class="small-muted"></div>
+            <div id="drawer-shortlist-items" class="drawer-shortlist-items"></div>
+          </div>
+
+          <div id="drawer-confirmation" class="drawer-confirmation hidden">
+            <div class="confirm-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <h4>Booking Scheduled</h4>
+            </div>
+            <p id="drawer-confirm-text" class="confirm-text-sm"></p>
+            <button type="button" id="drawer-reset-btn" class="btn-ghost btn-full btn-sm">
+              Book Another Model
+            </button>
+          </div>
+
+          <form id="drawer-booking-form" class="drawer-form" novalidate>
+            <div>
+              <label for="drawer-vehicle" class="form-label">Select Vehicle</label>
+              <select id="drawer-vehicle" class="form-input form-input-dark"></select>
+            </div>
+
+            <div id="drawer-trim-badge" class="drawer-trim-badge hidden"></div>
+
+            <div>
+              <label for="drawer-date" class="form-label">Appointment Date</label>
+              <input id="drawer-date" type="date" value="2026-12-10" class="form-input form-input-dark mono" />
+            </div>
+
+            <div>
+              <label for="drawer-name" class="form-label">Your Name</label>
+              <input
+                id="drawer-name"
+                type="text"
+                required
+                placeholder="Full name or fleet manager"
+                class="form-input form-input-dark"
+              />
+            </div>
+
+            <div>
+              <label for="drawer-contact" class="form-label">Phone or Email</label>
+              <input
+                id="drawer-contact"
+                type="text"
+                required
+                placeholder="+251 ... or email"
+                class="form-input form-input-dark"
+              />
+            </div>
+
+            <p id="drawer-error" role="alert" class="form-error hidden"></p>
+
+            <button type="submit" class="btn-primary btn-full">
+              Confirm Yard Appointment
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
