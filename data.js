@@ -507,6 +507,12 @@ window.EXPRESS_MOTORS_DATA = {
     },
   ],
 
+  TECH_IMAGES: {
+    cockpit: 'assets/aistudio/WhatsApp_Image_2026-12-05_at_15.19.15__1__99abff48.jpeg',
+    airDisplay: 'assets/aistudio/WhatsApp_Image_2026-12-05_at_15.19.15_6e1f20a2.jpeg',
+    chassis: 'assets/aistudio/WhatsApp_Image_2026-12-05_at_15.19.17_09820a09.jpeg',
+  },
+
   SHOWROOM_GALLERY: [
     {
       src: 'assets/aistudio/WhatsApp_Image_2026-12-05_at_15.19.16__2__584eee05.jpeg',
