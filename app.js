@@ -12,8 +12,6 @@
     SHOWROOM_GALLERY,
     DIVISIONS,
     CATEGORY_TABS,
-    AIR_SCENARIOS,
-    CHASSIS_POINTS,
   } = DATA;
 
   const IMAGE_FALLBACK_BASES = [
@@ -31,12 +29,11 @@
       <rect width="800" height="500" fill="#111318"/>
       <rect x="24" y="24" width="752" height="452" rx="12" fill="none" stroke="#262a34" stroke-width="2"/>
       <text x="400" y="242" fill="#f4f5f7" font-family="sans-serif" font-size="20" font-weight="600" text-anchor="middle">${safeLabel}</text>
-      <text x="400" y="274" fill="#7d8594" font-family="monospace" font-size="13" text-anchor="middle">Image file not found in assets/aistudio/</text>
+      <text x="400" y="274" fill="#7d8594" font-family="monospace" font-size="13" text-anchor="middle">Image unavailable</text>
     </svg>`;
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   };
 
-  // Automatic fallback if images live in public/assets, assets/, images/, or root
   document.addEventListener(
     'error',
     (e) => {
@@ -49,16 +46,15 @@
       const attempt = Number(img.dataset.fallbackAttempt || '0');
 
       if (attempt < IMAGE_FALLBACK_BASES.length) {
-        const nextSrc = `${IMAGE_FALLBACK_BASES[attempt]}${filename}`;
-        img.dataset.fallbackAttempt = String(attempt + 1);
+        let nextAttempt = attempt;
+        let nextSrc = `${IMAGE_FALLBACK_BASES[nextAttempt]}${filename}`;
+        if (nextSrc === currentSrc && nextAttempt + 1 < IMAGE_FALLBACK_BASES.length) {
+          nextAttempt += 1;
+          nextSrc = `${IMAGE_FALLBACK_BASES[nextAttempt]}${filename}`;
+        }
+        img.dataset.fallbackAttempt = String(nextAttempt + 1);
         if (nextSrc !== currentSrc) {
           img.src = nextSrc;
-          return;
-        }
-        // Skip duplicate path and advance
-        if (attempt + 1 < IMAGE_FALLBACK_BASES.length) {
-          img.dataset.fallbackAttempt = String(attempt + 2);
-          img.src = `${IMAGE_FALLBACK_BASES[attempt + 1]}${filename}`;
           return;
         }
       }
@@ -102,8 +98,6 @@
     cardImageIndex: {},
     compareIds: loadStoredIds(STORAGE_KEYS.compare, 3),
     shortlistIds: loadStoredIds(STORAGE_KEYS.shortlist),
-    activeAirId: AIR_SCENARIOS[0].id,
-    activeChassisId: CHASSIS_POINTS[0].id,
     inlineInquiryType: 'test-drive',
     mobileMenuOpen: false,
     detailVehicleId: null,
@@ -465,48 +459,6 @@
         `;
       })
       .join('');
-  };
-
-  const renderTechnology = () => {
-    const activeAir =
-      AIR_SCENARIOS.find((s) => s.id === state.activeAirId) || AIR_SCENARIOS[0];
-
-    $('air-scenario-tabs').innerHTML = AIR_SCENARIOS.map((scenario) => {
-      const active = scenario.id === activeAir.id;
-      return `
-        <button
-          type="button"
-          class="air-tab-btn ${active ? 'active' : ''}"
-          data-air-id="${escapeHTML(scenario.id)}"
-        >
-          ${escapeHTML(scenario.label)}
-        </button>
-      `;
-    }).join('');
-
-    $('air-outside-val').innerHTML = `${String(activeAir.outsidePm).padStart(3, '0')}<span class="readout-unit">µg/m³</span>`;
-    $('air-cabin-val').innerHTML = `${String(activeAir.cabinPm).padStart(3, '0')}<span class="readout-unit">µg/m³</span>`;
-    $('air-temp-val').textContent = activeAir.temp;
-    $('air-summary').textContent = activeAir.summary;
-
-    const activeChassis =
-      CHASSIS_POINTS.find((c) => c.id === state.activeChassisId) || CHASSIS_POINTS[0];
-
-    $('chassis-accordion').innerHTML = CHASSIS_POINTS.map((point) => {
-      const active = point.id === activeChassis.id;
-      return `
-        <button
-          type="button"
-          class="chassis-btn ${active ? 'active' : ''}"
-          data-chassis-id="${escapeHTML(point.id)}"
-        >
-          <div class="chassis-btn-title">${escapeHTML(point.title)}</div>
-          ${active ? `<p class="chassis-btn-detail">${escapeHTML(point.detail)}</p>` : ''}
-        </button>
-      `;
-    }).join('');
-
-    $('chassis-caption-title').textContent = activeChassis.title;
   };
 
   const renderStaticSections = () => {
@@ -1013,28 +965,6 @@
       }
     });
 
-    $('air-scenario-tabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-air-id]');
-      if (!btn) return;
-      state.activeAirId = btn.dataset.airId;
-      renderTechnology();
-    });
-
-    $('chassis-accordion').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-chassis-id]');
-      if (!btn) return;
-      state.activeChassisId = btn.dataset.chassisId;
-      renderTechnology();
-    });
-
-    document.querySelectorAll('[data-filter-category]').forEach((link) => {
-      link.addEventListener('click', () => {
-        state.selectedCategory = link.dataset.filterCategory;
-        renderCatalogToolbar();
-        renderCatalogGrid();
-      });
-    });
-
     document.querySelectorAll('[data-inquiry]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.inlineInquiryType = btn.dataset.inquiry;
@@ -1241,7 +1171,6 @@
     renderCatalogToolbar();
     renderCompareTray();
     renderCatalogGrid();
-    renderTechnology();
     bindEvents();
   };
 
