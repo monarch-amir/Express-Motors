@@ -568,4 +568,52 @@ window.EXPRESS_MOTORS_DATA = {
     { id: 'utility', label: 'Cargo & Vans' },
     { id: 'heavy', label: 'Heavy Commercial' },
   ],
+
+  AIR_SCENARIOS: [
+    {
+      id: 'urban',
+      label: 'Urban Rush Hour',
+      outsidePm: 148,
+      cabinPm: 5,
+      temp: '27°C',
+      summary: 'CN95 activated-carbon filter blocks 99.2% of urban exhaust particulates.',
+    },
+    {
+      id: 'desert',
+      label: 'Arid Dust Highway',
+      outsidePm: 224,
+      cabinPm: 6,
+      temp: '34°C',
+      summary: 'High-pressure positive cabin seal keeps fine desert silica outside.',
+    },
+    {
+      id: 'coastal',
+      label: 'Evening Cruise',
+      outsidePm: 29,
+      cabinPm: 3,
+      temp: '22°C',
+      summary: 'Balanced fresh-air intake maintains crisp oxygen circulation.',
+    },
+  ],
+
+  CHASSIS_POINTS: [
+    {
+      id: 'axles',
+      title: '6x4 Dual Hub-Reduction Axles',
+      detail:
+        'Twin drive axles with multi-leaf spring packs engineered for 40-ton gross combination weight on unpaved haul roads.',
+    },
+    {
+      id: 'frame',
+      title: 'Double-Layer Ladder Frame',
+      detail:
+        'High-tensile riveted steel chassis rails ready for dump bodies, water tankers, concrete mixers, or flatbeds.',
+    },
+    {
+      id: 'pto',
+      title: 'Factory PTO & 1,900 Nm Drivetrain',
+      detail:
+        '9.7-liter WD615 turbo diesel paired with 10-speed HW19710 transmission and direct hydraulic PTO support.',
+    },
+  ],
 };
