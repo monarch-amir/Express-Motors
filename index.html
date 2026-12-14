@@ -31,6 +31,7 @@
 
         <nav aria-label="Primary navigation" class="desktop-nav">
           <a href="#showroom" class="nav-link">Showroom</a>
+          <a href="#technology" class="nav-link">Cabin Tech</a>
           <a href="#dealership" class="nav-link">Fleet Yard</a>
           <a href="#booking" class="nav-link">Schedule</a>
           <button
@@ -65,6 +66,7 @@
       <div id="mobile-drawer" class="mobile-drawer hidden">
         <nav class="mobile-nav">
           <a href="#showroom" class="mobile-nav-link">Showroom</a>
+          <a href="#technology" class="mobile-nav-link">Cabin Tech</a>
           <a href="#dealership" class="mobile-nav-link">Fleet Yard</a>
           <a href="#booking" class="mobile-nav-link">Schedule</a>
           <button type="button" id="mobile-compare-btn" class="mobile-nav-btn hidden">
@@ -287,12 +289,128 @@
         </div>
       </section>
 
+      <!-- Cabin & Engineering Technology Section -->
+      <section id="technology" class="technology-section">
+        <div class="container">
+          <div class="tech-heading-wrap">
+            <div class="section-kicker">02. Cabin &amp; Engineering Architecture</div>
+            <h2 class="section-title">
+              Built for passenger intelligence and heavy-duty endurance.
+            </h2>
+          </div>
+
+          <!-- Block 1: Smart Cockpit & Air Quality -->
+          <div class="tech-grid">
+            <div class="tech-media-card tech-media-dual">
+              <div class="tech-photo-slot">
+                <img
+                  id="tech-cockpit-img"
+                  alt="Jetour Smart Cockpit and Air Quality System"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="tech-photo-slot tech-photo-bordered">
+                <img
+                  id="tech-air-img"
+                  alt="Digital air environment display showing 27°C and PM2.5 005 µg/m³"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            <div class="tech-panel">
+              <div>
+                <div class="panel-kicker">Jetour Smart Cabin &middot; CN95 Filtration</div>
+                <h3 class="panel-title">Interactive Air Quality Simulator</h3>
+                <p class="panel-desc">
+                  Test how Jetour’s integrated PM2.5 sensor and CN95 purification
+                  system stabilizes cabin air across demanding outside environments.
+                </p>
+
+                <div id="air-scenario-tabs" class="air-tabs"></div>
+
+                <div class="air-readout">
+                  <div>
+                    <div class="readout-label">Outside PM2.5</div>
+                    <div id="air-outside-val" class="readout-val mono tabular-nums muted">
+                      148<span class="readout-unit">µg/m³</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="readout-label">Cabin PM2.5</div>
+                    <div id="air-cabin-val" class="readout-val mono tabular-nums">
+                      005<span class="readout-unit">µg/m³</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="readout-label">Ambient Temp</div>
+                    <div id="air-temp-val" class="readout-val mono tabular-nums">27°C</div>
+                  </div>
+                </div>
+
+                <p id="air-summary" class="air-summary"></p>
+              </div>
+
+              <div class="panel-footer">
+                <a href="#showroom" data-filter-category="suv" class="link-arrow">
+                  <span>Explore Jetour SUV Lineup</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2: Heavy Chassis Engineering -->
+          <div class="tech-grid tech-grid-bottom">
+            <div class="tech-panel tech-panel-order-1">
+              <div>
+                <div class="panel-kicker">Sinotruk Howo &middot; 6x4 Commercial Platform</div>
+                <h3 class="panel-title">Heavy Chassis &amp; Upfit Architecture</h3>
+                <p class="panel-desc">
+                  Inspect the reinforced dual-axle drivetrain and ladder frame stocked
+                  in our commercial yard for logistics, mining, and municipal fleets.
+                </p>
+
+                <div id="chassis-accordion" class="chassis-list"></div>
+              </div>
+
+              <div class="panel-footer">
+                <a href="#showroom" data-filter-category="heavy" class="link-arrow">
+                  <span>Browse Heavy Commercial Rigs</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="tech-media-card tech-chassis-card tech-media-order-2">
+              <img
+                id="tech-chassis-img"
+                alt="Sinotruk Howo 6x4 heavy-duty dual rear axle chassis and suspension"
+                referrerpolicy="no-referrer"
+                class="chassis-img"
+              />
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="chassis-caption">
+                <span id="chassis-caption-title" class="font-medium">6x4 Dual Hub-Reduction Axles</span>
+                <span class="mono tabular-nums muted">31,000 kg GVW &middot; 400 HP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Dealership Yard & Direct Booking Section -->
       <section id="dealership" class="dealership-section">
         <div class="container">
           <div class="section-header-row">
             <div>
-              <div class="section-kicker">02. Express Motors Showroom Yard</div>
+              <div class="section-kicker">03. Express Motors Showroom Yard</div>
               <h2 class="section-title">On-site stock, ready for inspection.</h2>
             </div>
             <p class="section-subcopy">
@@ -307,7 +425,7 @@
           <div id="booking" class="booking-card">
             <div class="booking-info">
               <div>
-                <div class="panel-kicker">03. Direct Reservation</div>
+                <div class="panel-kicker">04. Direct Reservation</div>
                 <h3 class="booking-title">Book a Test Drive or Commercial Fleet Quote</h3>
                 <p class="booking-desc">
                   Reserve a dedicated bay viewing with an Express Motors specialist.
@@ -442,6 +560,7 @@
 
         <div class="footer-links">
           <a href="#showroom">Showroom</a>
+          <a href="#technology">Cabin Tech</a>
           <a href="#dealership">Fleet Yard</a>
           <a href="#booking">Book Visit</a>
           <span class="footer-sep">&middot;</span>
