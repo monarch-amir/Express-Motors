@@ -9,6 +9,7 @@
 
   const {
     VEHICLES,
+    TECH_IMAGES,
     SHOWROOM_GALLERY,
     DIVISIONS,
     CATEGORY_TABS,
@@ -31,12 +32,11 @@
       <rect width="800" height="500" fill="#111318"/>
       <rect x="24" y="24" width="752" height="452" rx="12" fill="none" stroke="#262a34" stroke-width="2"/>
       <text x="400" y="242" fill="#f4f5f7" font-family="sans-serif" font-size="20" font-weight="600" text-anchor="middle">${safeLabel}</text>
-      <text x="400" y="274" fill="#7d8594" font-family="monospace" font-size="13" text-anchor="middle">Image file not found in assets/aistudio/</text>
+      <text x="400" y="274" fill="#7d8594" font-family="monospace" font-size="13" text-anchor="middle">Image unavailable</text>
     </svg>`;
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   };
 
-  // Automatic fallback if images live in public/assets, assets/, images/, or root
   document.addEventListener(
     'error',
     (e) => {
@@ -49,16 +49,15 @@
       const attempt = Number(img.dataset.fallbackAttempt || '0');
 
       if (attempt < IMAGE_FALLBACK_BASES.length) {
-        const nextSrc = `${IMAGE_FALLBACK_BASES[attempt]}${filename}`;
-        img.dataset.fallbackAttempt = String(attempt + 1);
+        let nextAttempt = attempt;
+        let nextSrc = `${IMAGE_FALLBACK_BASES[nextAttempt]}${filename}`;
+        if (nextSrc === currentSrc && nextAttempt + 1 < IMAGE_FALLBACK_BASES.length) {
+          nextAttempt += 1;
+          nextSrc = `${IMAGE_FALLBACK_BASES[nextAttempt]}${filename}`;
+        }
+        img.dataset.fallbackAttempt = String(nextAttempt + 1);
         if (nextSrc !== currentSrc) {
           img.src = nextSrc;
-          return;
-        }
-        // Skip duplicate path and advance
-        if (attempt + 1 < IMAGE_FALLBACK_BASES.length) {
-          img.dataset.fallbackAttempt = String(attempt + 2);
-          img.src = `${IMAGE_FALLBACK_BASES[attempt + 1]}${filename}`;
           return;
         }
       }
@@ -139,6 +138,7 @@
   const findVehicle = (id) => VEHICLES.find((v) => v.id === id) || null;
 
   const setImageSafely = (imgEl, src, alt) => {
+    if (!imgEl) return;
     delete imgEl.dataset.fallbackAttempt;
     imgEl.alt = alt;
     imgEl.src = src;
@@ -510,6 +510,24 @@
   };
 
   const renderStaticSections = () => {
+    if (TECH_IMAGES) {
+      setImageSafely(
+        $('tech-cockpit-img'),
+        TECH_IMAGES.cockpit,
+        'Jetour Smart Cockpit and Air Quality System'
+      );
+      setImageSafely(
+        $('tech-air-img'),
+        TECH_IMAGES.airDisplay,
+        'Digital air environment display showing 27°C and PM2.5 005 µg/m³'
+      );
+      setImageSafely(
+        $('tech-chassis-img'),
+        TECH_IMAGES.chassis,
+        'Sinotruk Howo 6x4 heavy-duty dual rear axle chassis and suspension'
+      );
+    }
+
     $('showroom-gallery-grid').innerHTML = SHOWROOM_GALLERY.map(
       (item) => `
         <div class="yard-card">
